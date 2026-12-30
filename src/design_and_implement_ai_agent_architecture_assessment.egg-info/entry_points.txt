@@ -1,0 +1,2 @@
+[console_scripts]
+agent-architecture-assess = design_and_implement_ai_agent_architecture_assessment.cli:main

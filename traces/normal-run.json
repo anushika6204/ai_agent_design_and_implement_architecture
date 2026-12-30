@@ -1,0 +1,10 @@
+{
+  "correlation_id": "demo-2026-001",
+  "status": "completed",
+  "event": "assessment_validated_and_scored",
+  "redacted": true,
+  "evidence_ids": [
+    "EV-001",
+    "EV-002"
+  ]
+}

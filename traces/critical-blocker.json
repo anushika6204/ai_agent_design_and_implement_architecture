@@ -1,0 +1,8 @@
+{
+  "correlation_id": "demo-critical-001",
+  "status": "blocked",
+  "release_blocked": true,
+  "readiness_score": 0,
+  "next_action": "Stop release; assign an owner and verify remediation.",
+  "redacted": true
+}

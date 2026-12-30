@@ -1,0 +1,20 @@
+{
+  "authorization": {
+    "roles": [
+      "assessor",
+      "admin"
+    ],
+    "scope": "architecture:assess"
+  },
+  "limits": {
+    "max_turns": 3,
+    "max_steps": 20,
+    "max_retries": 2,
+    "max_plan_revisions": 3,
+    "max_tool_calls": 10,
+    "max_output_chars": 12000,
+    "max_cost_units": 100,
+    "max_evidence_age_seconds": 86400
+  },
+  "critical_finding": "always blocks release"
+}

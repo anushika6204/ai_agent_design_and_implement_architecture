@@ -1,0 +1,54 @@
+{
+  "correlation_id": "demo-2026-001",
+  "actor": {
+    "actor_id": "reviewer-01",
+    "role": "assessor",
+    "scopes": [
+      "architecture:assess"
+    ]
+  },
+  "surfaces": [
+    "brain",
+    "memory",
+    "planning",
+    "tools",
+    "actions",
+    "reasoning",
+    "communication",
+    "deployment",
+    "monitoring"
+  ],
+  "evaluated_at": 1809000000,
+  "requested_steps": 4,
+  "requested_tool_calls": 2,
+  "evidence": [
+    {
+      "evidence_id": "EV-001",
+      "source_kind": "test",
+      "source_ref": "tests/test_primary.py::test_normal_assessment",
+      "observed_at": 1808999900,
+      "correlation_id": "demo-2026-001",
+      "redacted": true
+    },
+    {
+      "evidence_id": "EV-002",
+      "source_kind": "trace",
+      "source_ref": "traces/normal-run.json",
+      "observed_at": 1808999950,
+      "correlation_id": "demo-2026-001",
+      "redacted": true
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "medium",
+      "title": "Memory retention policy needs review",
+      "evidence_id": "EV-001",
+      "impact": "Unbounded retention may increase privacy exposure.",
+      "owner": "memory-owner",
+      "recommendation": "Define and enforce a retention window.",
+      "verification_test": "TC-PRIVACY-01"
+    }
+  ]
+}

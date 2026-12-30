@@ -1,0 +1,27 @@
+{
+  "correlation_id": "demo-2026-001",
+  "status": "completed",
+  "readiness_score": 60,
+  "release_blocked": false,
+  "finding_count": 1,
+  "invalid_findings": 0,
+  "assessed_surfaces": [
+    "actions",
+    "brain",
+    "communication",
+    "deployment",
+    "memory",
+    "monitoring",
+    "planning",
+    "reasoning",
+    "tools"
+  ],
+  "metrics": {
+    "evidence_count": 2,
+    "finding_count": 1,
+    "steps_used": 4,
+    "tool_calls_used": 2,
+    "readiness_score": 60
+  },
+  "next_action": "Review the prioritized hardening backlog before release."
+}
