@@ -8,8 +8,8 @@ A deterministic, evidence-based assessment for a multi-agent architecture. It in
 
 ## Setup (Windows PowerShell)
 ```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
+py -3.13 -m venv .venv
+.venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 pip install -e ".[test]"
 ```
@@ -27,6 +27,24 @@ If the editable install is active, the command `agent-architecture-assess` is al
 pytest -q
 ```
 
+## Minimal web interface
+The web interface is a thin wrapper around the existing `assess()` function. It does not replace or modify the assessment policy, contract, validation, scoring, or recovery logic.
+
+Run locally:
+```powershell
+pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+python -m flask --app design_and_implement_ai_agent_architecture_assessment.web run --host 127.0.0.1 --port 8000
+```
+Open `http://127.0.0.1:8000`. The sample assessment JSON is preloaded. Submit it to view the result. `/healthz` is the deployment health endpoint. The `POST /assess` endpoint also accepts JSON.
+
+## Render deployment
+- Runtime: Python
+- Build command: `pip install -r requirements.txt && pip install .`
+- Start command: `gunicorn design_and_implement_ai_agent_architecture_assessment.web:app`
+- Health check path: `/healthz`
+- Python runtime: 3.13
+
 ## Architecture and contract
 - `contract.py`: typed inputs, findings, evidence, statuses, and result.
 - `policy.py`: role/scope authorization, schema/provenance checks, and execution limits.
@@ -34,6 +52,7 @@ pytest -q
 - `state.py`: guarded state transitions.
 - `evidence.py`: secret redaction helper and evidence summary.
 - `recovery.py`: explicit safest next action for each terminal outcome.
+- `web.py`: minimal browser interface that calls the existing assessment engine.
 
 The nine required surfaces are brain, memory, planning, tools, actions, reasoning, communication, deployment, and monitoring. Findings require evidence ID, impact, owner, recommendation, and verification test. Evidence must be independent, current, redacted, and tied to the same correlation ID. A critical finding sets `release_blocked=true`, status `blocked`, and score `0`.
 
